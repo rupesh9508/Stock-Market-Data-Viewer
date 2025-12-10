@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📈 Stock Market Data Viewer</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>📈</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📈 Stock Market Data Viewer</h1>
+            <p>Real-time stock data powered by Financial Modeling Prep</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <input 
+                    type="text" 
+                    id="stockSymbol" 
+                    placeholder="Enter stock symbol (e.g., AAPL, GOOGL, TSLA)" 
+                    maxlength="5"
+                >
+                <button id="searchBtn">Search Stock</button>
+                <div id="loading" class="loading" style="display: none;">⏳ Loading data...</div>
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <div id="stockInfo" class="stock-info" style="display: none;">
+                <div class="info-card">
+                    <div class="info-row">
+                        <span class="label">📌 Stock Symbol:</span>
+                        <span class="value" id="symbol">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">🏢 Company Name:</span>
+                        <span class="value" id="name">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">💰 Current Price:</span>
+                        <span class="value price" id="price">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">📉 Change:</span>
+                        <span class="value" id="change">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">📊 Change %:</span>
+                        <span class="value" id="changePercent">-</span>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3>📊 Price History (Last 10 Days)</h3>
+                    <button id="toggleHistory" class="toggle-btn">Show History</button>
+                    <div id="historyData" class="history-data" style="display: none;">
+                        <table id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Close Price</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Data provided by Financial Modeling Prep API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
